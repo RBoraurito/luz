@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">
+  <title>Luz sunrise</title>
+  <circle cx="48" cy="48" r="48" fill="#091627"/>
+  <path d="M16 58h64M30 72h36M48 15v9M19 29l7 7M77 29l-7 7" fill="none" stroke="#ffdb63" stroke-linecap="round" stroke-width="6"/>
+  <path d="M30 50a18 18 0 0 1 36 0Z" fill="#ffdb63"/>
+</svg>

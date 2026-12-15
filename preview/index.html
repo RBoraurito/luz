@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luz · Prueba local</title>
+<link rel="stylesheet" href="/preview.css">
+<main>
+<section id="tablet" aria-label="Vista previa del launcher">
+<nav><button id="home">Luz</button><button id="help">Ayuda</button><button id="settings">Ajustes</button></nav>
+<button id="talk" class="gold">Hablar</button>
+<p id="status" role="status">Preparando las lecturas…</p>
+<div id="body"></div>
+</section>
+<aside>
+<div class="kicker"><span></span> Prueba local</div>
+<h1>Prueba Luz</h1>
+<p>Haz clic en <b>Hablar</b> y di una orden. También puedes escribirla aquí.</p>
+<form id="commands">
+<label for="words">Probar sin micrófono</label>
+<div><input id="words" placeholder="Ej. Lee el Evangelio" autocomplete="off" maxlength="240" required><button type="submit">Enviar</button></div>
+</form>
+<div class="examples"><button>Evangelio</button><button>Más lento</button><button>Pausa</button><button>Seguir</button><button>Inicio</button></div>
+<section class="output">
+<label for="sound"><input id="sound" type="checkbox" checked> Leer en voz alta</label>
+<p id="transcript">Aquí verás lo que dice Luz.</p>
+</section>
+<a href="/panel/" target="_blank" rel="noopener">Abrir panel de contenidos ↗</a>
+<small>Opus Dei actualiza a diario los 30 artículos más recientes de la web dominicana. Las demás secciones usan ejemplos del 13 de diciembre de 2026. Play Libros y la pantalla de inicio se prueban en Android. El dictado lo procesa el proveedor del navegador.</small>
+</aside>
+</main>
+<script src="/panel/initial.js"></script>
+<script src="/preview.js"></script>
+</html>

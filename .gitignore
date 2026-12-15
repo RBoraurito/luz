@@ -1,0 +1,24 @@
+.local/
+build/
+.gradle/
+.idea/
+app/build/
+local.properties
+*.jks
+*.keystore
+.DS_Store
+
+# Local desktop shortcuts and previous handoff notes
+/*.command
+/CONTINUAR.md
+
+# Personal configuration, signing material and generated packages
+.env
+.env.*
+*.pem
+*.p12
+*.apk
+*.aab
+*.apks
+node_modules/
+*.iml

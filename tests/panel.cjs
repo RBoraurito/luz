@@ -1,0 +1,41 @@
+const {chromium} = require("playwright-core");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const {pathToFileURL} = require("node:url");
+(async()=>{
+  const browser=await chromium.launch({executablePath:process.env.CHROME_PATH});
+  try {
+    const p=await browser.newPage({viewport:{width:1280,height:880}});
+    p.setDefaultTimeout(3500);
+    p.on('pageerror', e=>{throw e});
+    await p.goto(pathToFileURL(path.resolve("panel/index.html")).href);
+    const initial=JSON.parse(fs.readFileSync("app/src/main/assets/catalog.json"));
+    assert.deepEqual(await p.evaluate(()=>initial),initial);
+    await p.screenshot({path:"build/panel.png",fullPage:true});
+    await p.pdf({path:"build/Prueba.pdf",format:"A4"});
+    await p.fill("#title","Prueba");
+    await p.fill("#url","https://otro.example/leer");
+    await p.click("#save");
+    assert.ok(await p.locator("output.error").count());
+    await p.check('input[value="text"]');
+    await p.fill("#text","Una lectura local.\nPara hoy.");
+    await p.click("#save");
+    await p.reload();
+    assert.equal(await p.locator(".entry").count(),initial.items.length+1);
+    await p.getByRole("button",{name:"Editar Prueba"}).click();
+    await p.fill("#title","Lectura de prueba");
+    await p.click("#save");
+    await p.getByRole("button",{name:"Subir Lectura de prueba"}).click();
+    const download=p.waitForEvent("download");
+    await p.click("#export");
+    await (await download).saveAs("build/test.json");
+    assert.equal(JSON.parse(fs.readFileSync("build/test.json")).items.at(-2).title,"Lectura de prueba");
+    p.on("dialog",d=>d.accept());
+    await p.setInputFiles("#file","app/src/main/assets/catalog.json");
+    await p.waitForFunction(n=>document.querySelectorAll(".entry").length===n,initial.items.length);
+    await p.setViewportSize({width:360,height:800});
+    assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),360);
+    console.log("Editor persistence, validation, ordering, export, import and mobile layout passed");
+  } finally {await browser.close()}
+})();

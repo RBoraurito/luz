@@ -1,0 +1,54 @@
+*{box-sizing:border-box}
+:root{font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#10283c;background:#f4f6f8;--muted:#53657a;--line:#d9e0e8;--navy:#0a1d31}
+body,h1,h2,p{margin:0}
+header,.brand,.heading,#filters,.actions,.entry,.tools{display:flex;align-items:center;gap:10px}
+header{background:var(--navy);color:white;padding:18px max(5%,(100% - 1160px)/2);flex-wrap:wrap}
+.brand{font-size:30px;font-weight:750;letter-spacing:-1px}
+svg{width:43px;color:var(--navy)}
+header span{margin-right:auto;border-left:1px solid #63758b;padding-left:20px;margin-left:10px;color:#d0dcec}
+button,input,select,textarea{font:inherit;color:inherit;border-radius:10px;border:1px solid #bdcad7;background:white;padding:11px 13px}
+button{font-weight:600;cursor:pointer;font-size:15px;line-height:1.32}
+button:hover{filter:brightness(.93)}
+button:disabled{opacity:.28;cursor:default}
+:focus-visible{outline:3px solid #297dc9;outline-offset:3px}
+#load{background:transparent;color:white;border-color:#738295}
+#export{background:#ffdb63;color:var(--navy);border-color:#ffdb63}
+main{display:grid;grid-template-columns:1.68fr 1fr;gap:4%;margin:44px auto;width:90%;max-width:1160px}
+h1{font-size:40px;letter-spacing:-1.6px}
+h2{font-size:25px;letter-spacing:-.6px}
+#count{background:#e0e7ee;padding:3px 11px;border-radius:20px;font-weight:650}
+p,small{color:var(--muted)}
+#filters{margin:24px 0 17px;flex-wrap:wrap;gap:6px}
+#filters button{border-radius:22px;background:transparent;border-color:transparent;padding:9px 13px}
+#filters button[aria-pressed=true],.primary{background:var(--navy);color:white}
+#items,form{background:white;border-radius:18px;box-shadow:0 4px 20px #192a4210;border:1px solid var(--line);overflow:hidden}
+.entry{padding:18px 16px;gap:14px}
+.entry+.entry{border-top:1px solid var(--line)}
+.entry div:first-of-type{flex:1;overflow-wrap:anywhere}
+.entry b{display:block;line-height:1.3;font-size:17px}
+.tag{background:#e0f3ec;color:#166150;display:grid;place-items:center;width:44px;height:46px;border-radius:12px;font-weight:700}
+.enciclicas{background:#e4edff;color:#264d93}
+.meditaciones{background:#fff1d3;color:#905317}
+.tools{gap:3px}
+.tools button{padding:9px 8px;border:0}
+.tools button:last-child{color:#a03030}
+details{margin:23px 0}
+summary{font-weight:600;cursor:pointer}
+details p{margin-top:10px}
+form{padding:27px}
+form label,legend{font-size:15px;font-weight:600;display:block;margin:18px 0 6px}
+input:not([type=radio]),select,textarea{width:100%;min-width:0}
+textarea{resize:vertical}
+input[type=file]{font-size:14px}
+fieldset{margin:18px 0 0;padding:0;border:0}
+legend{padding:0}
+fieldset label{display:inline-block;font-weight:400;margin:3px 10px 0 0}
+input[type=radio]{accent-color:var(--navy);margin:0}
+small{display:block;margin-top:5px;font-size:14px}
+.actions{margin-top:24px}
+.primary{flex:1;padding:14px}
+output:not(:empty){display:block;font-size:15px;margin-top:12px;color:#135846}
+output.error{color:#a53131}
+.note{font-size:14px;padding:14px 8px}
+@media(max-width:950px){main{grid-template-columns:1fr;gap:18px;margin-top:20px}header span{display:none}.brand{margin-right:auto}.entry{flex-wrap:wrap}.tools{margin-left:auto}.entry div:first-of-type{min-width:155px}}
+@media(max-width:520px){header{padding:12px}.brand{width:100%}header button{font-size:14px}.tag{display:none}.entry{display:block}.tools{margin-top:8px}form{padding:18px}}

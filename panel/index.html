@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Luz · Biblioteca</title>
+<link rel="stylesheet" href="style.css">
+<header>
+  <div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#FFDB63"/><path d="M8 29h32M15 36h18M24 8v4M10 14l3 3M38 14l-3 3" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M15 25a9 9 0 1 1 18 0Z" fill="currentColor"/></svg>Luz</div>
+  <span>Panel de contenidos</span>
+  <button id="load">Importar JSON</button>
+  <input type="file" id="file" hidden accept=".json,application/json">
+  <button id="export">Descargar catálogo ↓</button>
+</header>
+<main>
+  <section>
+    <div class="heading"><h1>Biblioteca</h1><span id="count"></span></div>
+    <p>Ordena las lecturas que escuchará en la tablet.</p>
+    <div id="filters" role="group" aria-label="Filtrar por sección"></div>
+    <div id="items"></div>
+    <details>
+      <summary>Cómo llevar el catálogo a la tablet</summary>
+      <p>Descarga el catálogo, copia el archivo JSON a la Xiaomi y elige <b>Ajustes → Importar catálogo de Luz</b>. Sustituye la selección anterior y conserva los guardados.</p>
+      <p>Tus artículos de Opus Dei aparecen en «Mi selección». Los 30 artículos recientes se actualizan por separado. En Meditaciones, el primer enlace de canal con identificador UC añade hasta siete vídeos recientes al inicio.</p>
+      <p>Para un PDF, abre <b>Convertir PDF.command</b> en la Mac. Revisa el TXT y agrégalo aquí o directamente en la tablet.</p>
+    </details>
+  </section>
+  <aside>
+    <form id="editor">
+      <h2 id="heading">Añadir contenido</h2>
+      <label for="group">Sección</label>
+      <select id="group"><option value="obra">Opus Dei</option><option value="enciclicas">Encíclicas</option><option value="meditaciones">Meditaciones</option></select>
+      <label for="title">Título para leer en voz alta</label>
+      <input id="title" required maxlength="250" placeholder="Ej. La amistad">
+      <fieldset><legend>Contenido</legend>
+        <label><input type="radio" name="mode" value="url" checked> Enlace</label>
+        <label><input type="radio" name="mode" value="text"> Texto sin conexión</label>
+      </fieldset>
+      <div id="online">
+        <label for="url" id="urlLabel">Enlace del artículo</label>
+        <input id="url" type="url" placeholder="https://" maxlength="2048">
+        <small id="hint"></small>
+      </div>
+      <div id="offline" hidden>
+        <label for="text">Texto de la lectura</label>
+        <textarea id="text" rows="7" maxlength="450000" placeholder="Pega el texto que quieres que lea Luz"></textarea>
+        <input type="file" id="txt" accept=".txt,text/plain" aria-label="Cargar texto">
+      </div>
+      <div class="actions"><button class="primary" id="save">Añadir a la biblioteca</button><button type="button" id="cancel" hidden>Cancelar</button></div>
+      <output id="status" role="status"></output>
+    </form>
+    <p class="note">Los cambios se guardan en este navegador. Descarga una copia para conservarlos.</p>
+  </aside>
+</main>
+<script src="initial.js"></script>
+<script src="panel.js"></script>
+</html>

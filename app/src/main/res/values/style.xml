@@ -1,0 +1,11 @@
+<resources>
+    <string name="books">Añade el botón Hablar en Play Libros. Lee las etiquetas visibles y permite activar controles por voz. No guarda ni envía las etiquetas. El dictado usa el reconocedor de tu tablet.</string>
+    <style name="Luz" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:colorAccent">#FFDB63</item>
+        <item name="android:windowBackground">#091627</item>
+        <item name="android:navigationBarColor">#091627</item>
+        <item name="android:statusBarColor">#091627</item>
+        <item name="android:windowOptOutEdgeToEdgeEnforcement">true</item>
+    </style>
+</resources>
